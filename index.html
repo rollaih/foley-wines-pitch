@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foley Family Wines — AI Video & Content Creation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --wine: #722F37;
+      --wine-dark: #5a1e25;
+      --gold: #c9a84c;
+      --cream: #f5f0e8;
+      --navy: #1b2141;
+      --text-dark: #2a2a2a;
+      --text-gray: #6a6a6a;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: #e8e3db;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--navy);
+      border-bottom: 3px solid var(--gold);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    nav .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0;
+    }
+    nav ul li a {
+      display: block;
+      padding: 8px 16px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--gold);
+    }
+    nav ul li a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 16px; right: 16px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    /* ── SECTION BASE ── */
+    .section {
+      background: var(--cream);
+      position: relative;
+      padding: 80px 80px 60px;
+      margin-bottom: 24px;
+      scroll-margin-top: 56px;
+    }
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gold);
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-footer {
+      background: var(--navy);
+      padding: 16px 80px;
+      margin: 60px -80px 0;
+    }
+    .section-footer p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.85rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2.6rem;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .body-text {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--text-gray);
+      max-width: 800px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 0;
+      margin-top: 56px;
+    }
+    .hero::before { display: none; }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 80px 80px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 3.8rem;
+      color: var(--white);
+      letter-spacing: 4px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .hero .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .hero .desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .hero-footer {
+      background: rgba(0,0,0,0.2);
+      padding: 14px 80px;
+      border-top: 3px solid var(--gold);
+      text-align: center;
+    }
+    .hero-footer p {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── WHAT WE DO ── */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .cap-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 32px 24px;
+      border-top: 4px solid var(--gold);
+      text-align: center;
+    }
+    .cap-card .cap-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+    .cap-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .cap-card p {
+      font-size: 0.82rem;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    /* ── PRICING ── */
+    .pricing-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 500px;
+      margin: 40px auto 0;
+    }
+    .pricing-card .card-top {
+      background: var(--gold);
+      height: 6px;
+    }
+    .pricing-card-inner {
+      padding: 40px 36px;
+      text-align: center;
+    }
+    .pricing-card-inner h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .pricing-card-inner .price {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 16px 0 4px;
+    }
+    .pricing-card-inner .price-sub {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+      margin-bottom: 24px;
+    }
+    .pricing-card-inner ul {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pricing-card-inner ul li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+    }
+    .pricing-card-inner ul li .check {
+      color: var(--gold);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .portfolio-item {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .portfolio-item video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 9/16;
+      object-fit: cover;
+      background: #000;
+    }
+    .portfolio-item .vid-label {
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: var(--text-gray);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .empty-portfolio {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-gray);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 80px 80px 40px;
+    }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .cta-section .cta-body {
+      font-size: 0.95rem;
+      color: var(--text-gray);
+      line-height: 1.75;
+      max-width: 550px;
+      margin: 0 auto 28px;
+    }
+    .cta-divider {
+      width: 200px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 24px;
+    }
+    .cta-links {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      letter-spacing: 1px;
+    }
+    .cta-emails {
+      margin-top: 16px;
+    }
+    .cta-emails a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .cta-emails a:hover { color: var(--navy); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .section { padding: 50px 30px 40px; }
+      .section-footer { padding: 14px 30px; margin: 40px -30px 0; }
+      .hero-inner { padding: 70px 30px 60px; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero-footer { padding: 14px 30px; }
+      .capabilities-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      h2 { font-size: 2rem; }
+      .cta-section { padding: 50px 30px 30px; }
+      nav { padding: 0 20px; }
+      nav ul li a { padding: 8px 8px; font-size: 0.65rem; }
+    }
+    @media (max-width: 600px) {
+      nav .nav-logo { display: none; }
+      nav { justify-content: center; }
+      .section { padding: 40px 18px 30px; }
+      .section-footer { padding: 12px 18px; margin: 30px -18px 0; }
+      .section-footer p { font-size: 0.75rem; }
+      .hero { margin-top: 56px; }
+      .hero-inner { padding: 50px 18px 40px; }
+      .hero h1 { font-size: 2rem; letter-spacing: 2px; }
+      .hero .subtitle { font-size: 1.2rem; }
+      .hero .desc { font-size: 0.84rem; }
+      .hero-footer { padding: 12px 18px; }
+      h2 { font-size: 1.6rem; }
+      .body-text { font-size: 0.84rem; }
+      .portfolio-grid { grid-template-columns: 1fr; max-width: 360px; margin-left: auto; margin-right: auto; }
+      .pricing-card-inner { padding: 28px 20px; }
+      .pricing-card-inner .price { font-size: 2.2rem; }
+      .cta-section { padding: 40px 18px 20px; }
+      .cta-section h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">FOLEY FAMILY WINES</div>
+    <ul>
+      <li><a href="#capabilities">What We Do</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="section hero">
+    <div class="hero-inner">
+      <h1>FOLEY FAMILY WINES</h1>
+      <p class="subtitle">AI Video & Content Creation</p>
+      <p class="desc">We create AI-generated video content that brings your wine brands to life — engaging, on-brand, and ready for every channel from social media to in-store displays.</p>
+    </div>
+    <div class="hero-footer">
+      <p>FIG1.AI &mdash; AI-POWERED VIDEO & CONTENT</p>
+    </div>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <div class="section" id="capabilities">
+    <div class="section-inner">
+      <div class="section-label">CAPABILITIES</div>
+      <h2>What We Do</h2>
+      <p class="body-text">We use AI to produce high-quality, brand-consistent video content at a fraction of the cost and turnaround of traditional production. From short-form social clips to polished promotional videos, our AI-driven pipeline delivers content that performs.</p>
+
+      <div class="capabilities-grid">
+        <div class="cap-card">
+          <div class="cap-icon">&#127909;</div>
+          <h3>AI-Generated Video</h3>
+          <p>30-second branded videos created with AI — featuring product shots, lifestyle scenes, and brand storytelling tailored to each wine.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">&#128241;</div>
+          <h3>Social-Ready Content</h3>
+          <p>Videos optimized for Instagram Reels, TikTok, Stories, and paid ads. Platform-native formats that drive engagement.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">&#9889;</div>
+          <h3>Fast Turnaround</h3>
+          <p>AI-powered production means faster delivery without sacrificing quality. Go from concept to finished video in days, not weeks.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section-footer">
+      <p>AI-generated content that looks and feels premium — at a fraction of the cost.</p>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section" id="pricing">
+    <div class="section-inner">
+      <div class="section-label">PRICING</div>
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="body-text">One flat rate per video. No hidden fees, no hourly billing. You get a polished, brand-ready video every time.</p>
+
+      <div class="pricing-card">
+        <div class="card-top"></div>
+        <div class="pricing-card-inner">
+          <h3>AI-Generated Video</h3>
+          <div class="price">$500</div>
+          <div class="price-sub">per 30-second video</div>
+          <ul>
+            <li><span class="check">&#10004;</span> 30-second branded video</li>
+            <li><span class="check">&#10004;</span> AI-generated visuals & animation</li>
+            <li><span class="check">&#10004;</span> Brand-consistent messaging & tone</li>
+            <li><span class="check">&#10004;</span> Optimized for social media & ads</li>
+            <li><span class="check">&#10004;</span> One round of revisions included</li>
+            <li><span class="check">&#10004;</span> Delivered in multiple aspect ratios</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="section-footer">
+      <p>Volume discounts available for multi-video packages.</p>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="section" id="portfolio">
+    <div class="section-inner">
+      <div class="section-label">OUR WORK</div>
+      <h2>Portfolio</h2>
+      <p class="body-text">A selection of AI-generated videos we've produced. Each video is crafted to match brand voice, visual identity, and marketing goals.</p>
+
+      <div class="portfolio-grid" id="portfolio-grid">
+        <!-- Videos will be added here -->
+        <div class="portfolio-item">
+          <video controls playsinline preload="metadata">
+            <source src="images/sample1.mp4" type="video/mp4">
+          </video>
+          <div class="vid-label">Sample Video 1</div>
+        </div>
+        <div class="portfolio-item">
+          <video controls playsinline preload="metadata">
+            <source src="images/sample2.mp4" type="video/mp4">
+          </video>
+          <div class="vid-label">Sample Video 2</div>
+        </div>
+        <div class="portfolio-item">
+          <video controls playsinline preload="metadata">
+            <source src="images/sample3.mp4" type="video/mp4">
+          </video>
+          <div class="vid-label">Sample Video 3</div>
+        </div>
+      </div>
+    </div>
+    <div class="section-footer">
+      <p>Every video is unique, on-brand, and ready for distribution.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="section cta-section" id="contact">
+    <div class="section-inner">
+      <h2>Let's Create Something Together.</h2>
+      <p class="cta-body">Ready to bring your wine brands to life with AI-generated video? Let's talk about what we can build for Foley Family Wines.</p>
+      <div class="cta-divider"></div>
+      <div class="cta-links">fig1.ai</div>
+      <div class="cta-emails">
+        <a href="mailto:sales@fig1.ai">sales@fig1.ai</a>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <a href="mailto:jim@fig1.ai">jim@fig1.ai</a>
+      </div>
+    </div>
+    <div class="section-footer">
+      <p>&nbsp;</p>
+    </div>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('.section[id]');
+    const navLinks = document.querySelectorAll('nav ul li a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>
